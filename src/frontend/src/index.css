@@ -1,0 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+    /* Dark tactical theme - always dark */
+    --background: 0.12 0.008 220;
+    --foreground: 0.95 0.01 200;
+    --card: 0.16 0.01 220;
+    --card-foreground: 0.95 0.01 200;
+    --popover: 0.18 0.01 220;
+    --popover-foreground: 0.95 0.01 200;
+    --primary: 0.72 0.15 195;
+    --primary-foreground: 0.1 0.01 220;
+    --secondary: 0.22 0.012 220;
+    --secondary-foreground: 0.85 0.01 200;
+    --muted: 0.2 0.01 220;
+    --muted-foreground: 0.55 0.02 210;
+    --accent: 0.72 0.15 195;
+    --accent-foreground: 0.1 0.01 220;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.28 0.015 210;
+    --input: 0.22 0.012 215;
+    --ring: 0.72 0.15 195;
+    --chart-1: 0.72 0.15 195;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.14 0.009 220;
+    --sidebar-foreground: 0.95 0.01 200;
+    --sidebar-primary: 0.72 0.15 195;
+    --sidebar-primary-foreground: 0.1 0.01 220;
+    --sidebar-accent: 0.2 0.01 220;
+    --sidebar-accent-foreground: 0.85 0.01 200;
+    --sidebar-border: 0.28 0.015 210;
+    --sidebar-ring: 0.72 0.15 195;
+    /* Custom gun1 tokens */
+    --teal: 0.72 0.15 195;
+    --teal-dark: 0.35 0.1 195;
+    --teal-glow: 0.82 0.16 195;
+    --navy: 0.12 0.008 220;
+    --charcoal: 0.16 0.01 220;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Barlow", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Barlow Condensed", sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Barlow Condensed", sans-serif;
+  }
+  .font-ui {
+    font-family: "Rajdhani", sans-serif;
+  }
+  .text-teal {
+    color: oklch(var(--teal));
+  }
+  .bg-teal {
+    background-color: oklch(var(--teal));
+  }
+  .border-teal {
+    border-color: oklch(var(--teal));
+  }
+  .glow-teal {
+    box-shadow: 0 0 20px oklch(var(--teal) / 0.4), 0 0 40px
+      oklch(var(--teal) / 0.2);
+  }
+  .text-glow-teal {
+    text-shadow: 0 0 20px oklch(var(--teal) / 0.8);
+  }
+  .nav-underline {
+    position: relative;
+  }
+  .nav-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: oklch(var(--teal));
+  }
+  .clip-hero {
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+  }
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      oklch(0 0 0 / 0.05) 2px,
+      oklch(0 0 0 / 0.05) 4px
+    );
+  }
+}
